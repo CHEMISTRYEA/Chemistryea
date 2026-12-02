@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>Ramu Rimba (v126: HD Anime PS4 + Musik Zona)</title>
+<title>Ramu Rimba (v120: Berang-berang Bawa Kayu)</title>
 <!-- v33 (Piano): NPC anak main piano berlumut di Kota Desa (30,270) seukuran witch + suara piano makin keras saat didekati (Web Audio, ikut tombol Suara alam) + tabrakan — berbasis v32 -->
 <!-- v16 (Distrik 1): zona BARU Distrik 1 (indeks 12) di atas distrik town2 — Perumahan townhouse Eastward + plaza Menara Jam + jalan aspal & trem bergerak; masuk jalan kaki via tangga di sebelah papan ballyhoo kanan (x 444-468), TIDAK di menu Teleport — berbasis v15 (md5 68880d7f83fc3ae90067ba37ecc9d6ca) -->
 <!-- v15 (Pasar): pasar Eastward 2 baris lapak + gapura dihapus + jalan abu-abu lebar menyambung + air mancur tengah plaza (240,162) + glow malam 4-stop ala v12 — berbasis v14 (md5 2faa4eca209634e2d4c6363187557a7c) -->
@@ -21,13 +21,10 @@
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font:14px system-ui,sans-serif}
 body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));touch-action:manipulation}
-#w{position:relative;width:min(96vw,1280px);aspect-ratio:3/2;border:4px solid #4a3577;border-radius:6px;overflow:hidden;flex:none;box-shadow:0 0 0 2px rgba(255,226,122,.35),0 10px 30px rgba(28,16,54,.30)}
+#w{position:relative;width:min(96vw,720px);aspect-ratio:3/2;border:4px solid #4a3577;border-radius:6px;overflow:hidden;flex:none;box-shadow:0 0 0 2px rgba(255,226,122,.35),0 10px 30px rgba(28,16,54,.30)}
 #w canvas{position:absolute;inset:0;width:100%;height:100%}
 #c{image-rendering:pixelated;background:#000}
 #t{pointer-events:none;image-rendering:pixelated}
-#hd{background:#000;display:none}
-body.hdon #c{visibility:hidden}
-body.hdon #t{image-rendering:auto}
 p{margin:0;opacity:.8;text-align:center;max-width:720px;padding:0 8px}
 /* Touch controls — shown on touch devices, hidden where a fine pointer (mouse/keyboard) is primary.
    Fase UI/UX 3: panel & tombol senada HUD/menu baru — ungu gelap witch berbingkai #8a6ab8,
@@ -141,7 +138,7 @@ html.fs #drawer,html.fs p{display:none}
 <div id="drawer">
 <div id="helptoggle"><button id="helpbtn" type="button" aria-expanded="false" aria-controls="helpwrap">Tampilkan bantuan</button></div>
 <div id="helpwrap" hidden><p>Cara main selalu muncul di layar awal sebelum mulai. ← ↑ ↓ → / WASD jalan · Spasi/Z = A · X = B · Enter buku · Q/E ganti tab · F = menu Skill (A pakai, T/R pasang shortcut) · T / R = shortcut skill (bawaan Teleport &amp; Hujan, bisa diganti) · tahan Shift = Lari (semua skill dari scroll, beli di Toko pondok) · Kombo HUJAN BADAI: Pemanggil Hujan dipakai saat cuaca alami sedang hujan berubah jadi badai 1 menit — hujan jauh lebih deras & petir menyambar berkali-kali — lalu kembali ke cuaca alami; dipakai saat cerah/kabut tetap hujan buatan biasa · Scroll Api menyala berurutan: aura api berkobar sebentar di sekitar witch, baru api muncul di atas kepala disertai suara api menyala — di HP pakai tombol di layar · Suara alam mengikuti siang/malam & cuaca, mulai setelah sentuhan/tombol pertama · Menjelang malam ada fase SORE (±18 detik): langit jingga emas & lampu mulai menyala · Suara hujan, angin & petir dari luar terdengar redam/samar saat kamu di dalam rumah, lalu kembali normal begitu kamu keluar · Musim berganti tiap 3 hari dalam game (Musim Kemarau ↔ Musim Hujan): warna hutan berubah dan ada bahan yang hanya muncul di musimnya · Harga jual ramuan berubah tiap hari — cek Buku (tab Resep): ▲ lagi di atas harga biasa, ▼ lagi di bawahnya, jadi ada untungnya menunggu hari yang tepat untuk menjual · Teleport (T) membuka pop-up peta zona: geser pilihan dengan panah/WASD (kanan-kiri & atas-bawah), A untuk pergi ke area yang sudah terbuka · Di pondok ada tab Eksperimen: campur 2 bahan bebas di kuali untuk menemukan resep rahasia — yang cocok tercatat permanen di Buku (tab Rahasia), yang salah tidak menghilangkan bahan sama sekali · Buku (Enter) sekarang punya Herbarium &amp; Bestiari yang terisi sendiri: bahan tercatat lengkap dengan gambar &amp; keterangan saat pertama kali dipungut, hewan tercatat saat pertama kali dilihat atau didekati (dekati hewan keliaran, perhatikan burung terbang &amp; kunang-kunang malam) — yang belum ketemu tampil sebagai siluet ??? beserta petunjuk tempat mencarinya, dan di kedua tab itu pakai ↑↓ untuk memilih entri dan ←→ untuk berganti halaman · Pencapaian &amp; gelar: tonggak permainan (meracik pertama kali, melayani warga, membuka semua zona, koleksi Herbarium/Bestiari lengkap, semua resep rahasia, puncak 300 koin, koleksi lengkap 102/102) membuka pencapaian secara otomatis — tiap pencapaian memberi gelar, dari Tabib Pemula sampai Penyihir Hutan Agung; ada pemberitahuan tiap pencapaian baru terbuka, dan gelar kamu beserta daftar semua pencapaian bisa dilihat di Buku tab Gelar (juga ringkasnya di tab Statistik) · Rumah penyihir di Hutan Rimbun (zona pertama) bisa dimasuki: dekati pintu rumah lalu tekan A — di dalam, dekati buku di meja tengah lalu tekan A untuk mengecek total bahan yang sudah terbuka dan yang belum, racikan yang sudah dibuat beserta stoknya, dan resep rahasia yang ditemukan; keluar lagi lewat pintu di bagian bawah ruangan (dekati lalu tekan A) · Papan informasi kayu kini berdiri di plaza Kota Desa (Zona 0): dekati lalu tekan A untuk membuka kembali panduan Cara Main yang sama seperti di awal game kapan saja, tutup lagi dengan A atau B · Kota Desa Hutan Rimbun (Zona 0): dari zona 1 ikuti jalan ke kiri/barat — ada pointer titik PINK &amp; KUNING bercahaya berkedip di jalan barat — lewat gerbang barat masuk ke kota (terbuka sejak awal, hanya bisa dicapai jalan kaki, tidak ada di menu Teleport). Di tengahnya plaza batu dengan air mancur, bangku, lampion yang menyala malam hari &amp; papan informasi; di sekeliling plaza ada Toko Scroll, Toko Peralatan &amp; Toko Bahan (dekati pintu lalu tekan A) — ditambah 3 toko makanan baru: Cafe di taman (Kopi &amp; Roti), Takoyaki di taman, dan Bubble Shack di teras distrik (Bubble Tea), yang menjual makanan untuk dihadiahkan ke warga (+8 koin) — seluruh isi tab Toko pondok lama pindah ke sana, jadi panel pondok kini hanya 2 tab (Kuali + Eksperimen). Kota kini jauh LEBIH LUAS dari zona hutan mana pun — kameranya mengikuti saat kamu berjalan menjelajahinya: di barat daya ada TAMAN hijau berbunga dengan Cafe dan Takoyaki, bangku &amp; pohon — tempat warga kota bersantai; di tepi selatan kota ada JEMBATAN KAYU melintasi sungai menuju Desa Rimba (Zona -1): desa dengan peternakan berpagar (lumbung, jerami, tempat air &amp; ternak), ladang yang bisa ditanami, dan danau dengan bebek &amp; angsa berenang, katak di tepi danau &amp; kupu-kupu beterbangan, dan ayam serta domba berkeliaran bebas di sekitar warga desa — hewan-hewan desa itu penghuni ambient saja: tidak bisa ditangkap atau dilayani &amp; tidak masuk Bestiari · Di ladang Desa Rimba kamu bisa bertani: beli Benih ladang di Toko Bahan (6 koin) &amp; Alat siram di Toko Peralatan (20 koin), tanam di petak kosong, siram, lalu panen keesokan harinya jadi koin · Memancing di Telaga, Hutan Mata Air (zona 9): beli Pancingan 25 koin di Toko Peralatan, Kota Desa (sekali beli, punya selamanya), berdirilah di tengah jembatan kayu di atas Telaga lalu tekan A — pilih pakai umpan (1 bahan umum, menaikkan peluang ikan langka) atau tanpa umpan — tunggu tanda ! muncul (acak 2–5 detik) lalu tekan A lagi dalam ±1,5 detik untuk menangkap; kalau telat ikannya kabur, coba lagi tanpa penalti · Ikan Mas muncul siang hari, Ikan Bulan malam hari, Ikan Pelangi saat hujan, Ikan Emas sangat langka — keempatnya tercatat di Bestiari Buku, bisa dijual di Toko Bahan, Kota Desa (baris Jual semua ikan) atau diberikan ke warga · Suara cipratan air & denting tanda ! mengikuti tombol Suara alam · Kaki Kelinci di Hutan Akar Tua hanya muncul saat malam dan sangat langka — selama kamu membawanya, bahan hutan muncul lebih banyak (jimat keberuntungan), dan ia adalah bahan Ramuan Keberuntungan · Kadang ada NPC pengembara — cewek berambut gelap panjang — yang jalan-jalan sendiri di salah satu zona yang sudah terbuka: kemunculannya diacak ulang tiap ganti hari dan tiap ganti musim, posisinya selalu beda, dan di hari tertentu dia bisa tidak muncul sama sekali lalu muncul lagi di hari lain · Di Hutan Jamur ada jamur pengembara bertopi ungu yang melompat-lompat lewat — jumlahnya acak 2 sampai 4 ekor dan berganti tiap hari, masing-masing jalan sendiri-sendiri — ramah, tidak bisa diajak bicara atau dilayani; bunyi lompatannya yang lembut seperti pegas terdengar makin jelas saat kamu mendekat. Kehadiran mereka pertanda baik: di hari ada jamur pengembara, selalu ada tumbuhan langka yang tumbuh di Hutan Jamur hari itu · Warga yang meminta ramuan sekarang sama besar dengan penyihir, ada tanda tanya '?' di dalam kotak kuning di atas kepalanya (berkedip, dengan cahaya kuning lembut) supaya terlihat dari jauh kalau ada warga di zona itu, dan orangnya berganti tiap hari di tiap zona: tiap ganti hari, tiap zona kedatangan warga acak yang berbeda — warna rambut, kulit, baju &amp; aksesorisnya (topi jerami, ikat kepala, syal, kerudung, topi jamur, tudung, mahkota bunga, bandana, dll., variasinya mengikuti zona) diacak ulang, jadi tiap hari terasa seperti orang yang berbeda; permintaan ramuan &amp; cara melayaninya tetap sama · Event acak muncul tiap beberapa hari dalam game dan selalu diumumkan saat mulai &amp; berakhir (penanda event + sisa harinya tampil di layar): Pedagang Keliling mampir 2 hari — sosok misterius berjubah cokelat berkerudung dengan wajah dalam bayangan, mangkal hanya di Hutan Rimbun (zona 1) bersama gerobak tertutup kain yang memancarkan cahaya ungu samar, menjual bahan langka &amp; membeli ramuanmu 2x harga pasar · Badai — hujan deras berpetir seharian, bahan muncul jauh lebih cepat &amp; lebih banyak · Gerhana — siang jadi gelap seperti malam, bahan malam bermunculan di siang hari · Malam Kunang-kunang — saat malam, bahan langka dari semua zona bermunculan di zona mana pun · Pohon di map kini digambar piksel gaya game (polos, berbuah merah &amp; berakar, dalam 3 ukuran): tajuknya bergoyang dan daun-daunnya berjatuhan saat burung kabur dari pohon itu atau saat burung terbang melintas dekat tajuknya, dan burung terbang memakai sprite kepakan sayap baru</p></div>
-<div id="bar"><button id="fsbar" type="button">Layar penuh</button><button id="sndbtn" type="button" aria-pressed="true">Suara alam: Nyala</button><button id="hdbtn" type="button" aria-pressed="true">Grafik HD: Nyala</button><button id="musbtn" type="button" aria-pressed="true">Musik: Nyala</button><button id="savebtn" type="button">Simpan sekarang</button><button id="expbtn" type="button">Ekspor / Impor save</button><span id="savetime" aria-live="polite">Save terakhir: —</span><button id="reset" type="button">Mulai ulang (hapus save)</button></div>
+<div id="bar"><button id="fsbar" type="button">Layar penuh</button><button id="sndbtn" type="button" aria-pressed="true">Suara alam: Nyala</button><button id="savebtn" type="button">Simpan sekarang</button><button id="expbtn" type="button">Ekspor / Impor save</button><span id="savetime" aria-live="polite">Save terakhir: —</span><button id="reset" type="button">Mulai ulang (hapus save)</button></div>
 <div id="savepanel" hidden>
   <label for="savecode">Kode save — salin untuk cadangan, atau tempel kode cadangan lalu impor untuk memulihkan progres:</label>
   <textarea id="savecode" rows="4" placeholder="Kode ekspor muncul di sini, atau tempel kode cadanganmu di sini"></textarea>
@@ -5370,7 +5367,7 @@ function loop(n){acc+=n-last;last=n;acc=Math.min(acc,100);
  try{draw()}catch(e){console.error(e)}requestAnimationFrame(loop)} /* loop tidak boleh mati total hanya karena satu frame gagal digambar ATAU gagal diperbarui — error satu langkah dilewati, frame berikutnya tetap jalan */
 let ks=3;const WR=document.getElementById('w');
 function rz(){const d=devicePixelRatio||1,touch=matchMedia('(pointer:coarse)').matches,fs=!!(document.fullscreenElement||document.webkitFullscreenElement);
- let av;if(touch){const vw=innerWidth,vh=innerHeight;av=vh>vw?vw:Math.min(vw,vh*1.5)}else if(fs)av=Math.min(innerWidth,innerHeight*1.5);else av=Math.min(innerWidth*.96,1280,(innerHeight-110)*1.5); /* v49: HP & layar penuh = isi layar (3:2), tanpa panel di bawah */
+ let av;if(touch){const vw=innerWidth,vh=innerHeight;av=vh>vw?vw:Math.min(vw,vh*1.5)}else if(fs)av=Math.min(innerWidth,innerHeight*1.5);else av=Math.min(innerWidth*.96,720,(innerHeight-110)*1.5); /* v49: HP & layar penuh = isi layar (3:2), tanpa panel di bawah */
  const k=Math.max(1,(touch||fs)?Math.round(av*d/240):Math.floor(av*d/240));ks=k;const w=(touch||fs)?Math.floor(av):240*k/d;WR.style.width=w+'px';WR.style.height=(w*2/3)+'px';TC.width=240*k;TC.height=160*k;C.width=240*k;C.height=160*k;X.imageSmoothingEnabled=false;X.setTransform(k,0,0,k,0,0)}
 addEventListener('resize',rz);rz();
 updSkBtns();newA();toast('Kumpulkan bahan, racik di pondok');requestAnimationFrame(loop);
@@ -5409,322 +5406,6 @@ function dockGlow(){const D=DOCK,k=D.SW*D.S/552;if(D.X+D.SW*D.S<camX-20||D.X>cam
  X.restore()}
 function dockGrass(){for(const q of DOCKGR)GR.push({x:q[0],y:q[1],k:((q[0]*7+q[1]*3)%5)<2?1:0})}
 try{if(a==10&&!GR.some(g=>g.x==DOCKGR[0][0]&&g.y==DOCKGR[0][1]))dockGrass()}catch(e){} /* jaga-jaga bila game dimulai langsung di zona 10 (skrip ini dimuat sesudah newA pertama) */
-</script>
-<script>
-/* ===== v123 — GRAFIK HD (gaya Nintendo Switch 2) =====
-   Lapisan render WebGL di atas kanvas game (kanvas #c tetap tempat game menggambar, logika game TIDAK diubah).
-   Tiap frame: (1) PENGHALUS PIXEL-ART — blok piksel rata dihaluskan pada sudut/diagonal (EPX berbasis AA), area HD asli tidak disentuh;
-   (2) PENCAHAYAAN RELIEF — tinggi dari luminans -> normal -> cahaya arah, memberi kedalaman 3D pada sprite & tepi;
-   (3) PENAJAMAN adaptif tanpa ringing; (4) BLOOM 3 tingkat + CLARITY (kontras lokal) ala HDR;
-   (5) COLOR GRADING sinematik (saturasi, kurva-S, bayangan sejuk / highlight hangat), vignette, dither anti-banding.
-   Tombol "Grafik HD" di bar bawah untuk menyalakan/mematikan (disimpan di localStorage). Bila WebGL gagal -> otomatis tampilan asli. */
-(function(){
-'use strict';
-const C=document.getElementById('c'),TC=document.getElementById('t'),WR=document.getElementById('w'),BTN=document.getElementById('hdbtn');
-if(!C||!WR||typeof draw!=='function')return;
-let want=true;try{if(localStorage.getItem('rr_hd')==='0')want=false}catch(e){}
-const hd=document.createElement('canvas');hd.id='hd';hd.setAttribute('aria-hidden','true');WR.insertBefore(hd,TC||null);
-let gl=null;
-try{gl=hd.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false,premultipliedAlpha:false,powerPreference:'high-performance'})||hd.getContext('experimental-webgl')}catch(e){}
-function label(){if(BTN){BTN.textContent='Grafik HD: '+(!gl?'Tidak didukung':want?'Nyala':'Mati');BTN.setAttribute('aria-pressed',String(!!gl&&want));if(!gl)BTN.disabled=true}}
-function apply(){const on=!!gl&&want&&!lost;document.body.classList.toggle('hdon',on);hd.style.display=on?'block':'none';label()}
-let lost=false;
-if(!gl){apply();return}
-hd.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;apply()});
-hd.addEventListener('webglcontextrestored',()=>{lost=false;try{init();apply()}catch(e){lost=true;apply()}});
-if(BTN)BTN.addEventListener('click',()=>{want=!want;try{localStorage.setItem('rr_hd',want?'1':'0')}catch(e){}apply()});
-
-const VS='attribute vec2 a;varying vec2 vUv;void main(){vUv=a*.5+.5;gl_Position=vec4(a,0.,1.);}';
-const HEAD='precision highp float;varying vec2 vUv;';
-/* 1) pembersih / penghalus pixel-art */
-const FS_CLEAN=HEAD+`uniform sampler2D uT;uniform vec2 uLog;uniform float uK;
-vec3 S(vec2 p){return texture2D(uT,p/uLog).rgb;}
-float dd(vec3 a,vec3 b){vec3 d=abs(a-b);return max(d.r,max(d.g,d.b));}
-bool eq(vec3 a,vec3 b){return dd(a,b)<.05;}
-void main(){
- vec2 p=vUv*uLog,i=floor(p),f=p-i;vec3 o=texture2D(uT,vUv).rgb;vec3 c=S(i+.5);
- float v=max(max(dd(c,S(i+vec2(.15,.15))),dd(c,S(i+vec2(.85,.15)))),max(dd(c,S(i+vec2(.15,.85))),dd(c,S(i+vec2(.85,.85)))));
- if(v>.05){gl_FragColor=vec4(o,1.);return;}
- vec2 s=vec2(f.x<.5?-1.:1.,f.y<.5?-1.:1.);
- vec3 E=S(i+.5+vec2(s.x,0.)),V=S(i+.5+vec2(0.,s.y)),OE=S(i+.5-vec2(s.x,0.)),OV=S(i+.5-vec2(0.,s.y));
- vec2 q=abs(f-.5);float t=q.x+q.y-.5;float w=1.1/uK;vec3 r=c;
- if(eq(V,E)&&!eq(E,OE)&&!eq(V,OV)&&!eq(V,c))r=mix(c,V,smoothstep(-w,w,t));
- gl_FragColor=vec4(r,1.);}`;
-/* 2) downsample 4-tap + blur terpisah */
-const FS_DOWN=HEAD+`uniform sampler2D uT;uniform vec2 uPx;
-void main(){vec3 s=texture2D(uT,vUv+uPx*vec2(-.5,-.5)).rgb+texture2D(uT,vUv+uPx*vec2(.5,-.5)).rgb+texture2D(uT,vUv+uPx*vec2(-.5,.5)).rgb+texture2D(uT,vUv+uPx*vec2(.5,.5)).rgb;gl_FragColor=vec4(s*.25,1.);}`;
-const FS_BLUR=HEAD+`uniform sampler2D uT;uniform vec2 uD;
-void main(){vec3 c=texture2D(uT,vUv).rgb*.2270270270;
- c+=(texture2D(uT,vUv+uD*1.3846153846).rgb+texture2D(uT,vUv-uD*1.3846153846).rgb)*.3162162162;
- c+=(texture2D(uT,vUv+uD*3.2307692308).rgb+texture2D(uT,vUv-uD*3.2307692308).rgb)*.0702702703;
- gl_FragColor=vec4(c,1.);}`;
-/* 3) komposit akhir */
-const FS_COMP=HEAD+`uniform sampler2D uA,uB1,uB2,uB3;uniform vec2 uSz,uLog;
-uniform float uSharp,uRel,uClar,uBloom,uSat,uCon,uThr,uHaze,uGs,uTime,uSun,uUI;uniform vec2 uCam;
-float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}
-vec3 A(vec2 u){return texture2D(uA,u).rgb;}
-float hs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
-float hs2(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float mskAt(vec2 uv){vec3 q=A(uv);return smoothstep(.09,.20,q.b-max(q.r,q.g*.98))*smoothstep(.28,.45,q.b)*smoothstep(.22,.34,q.b-q.r);}
-vec2 toWorld(vec2 uv){vec2 p=uv*uLog;return vec2(p.x+uCam.x,uLog.y-p.y+uCam.y);}
-vec2 toUv(vec2 w){return vec2(w.x-uCam.x,uLog.y-(w.y-uCam.y))/uLog;}
-float glit(vec2 wp,float cell,float spd,float seed){
- vec2 cp=wp/cell,id=floor(cp),f=fract(cp)-.5;
- float h=hs2(id+seed),h2=hs2(id*1.7+seed+9.);
- f-=(vec2(h,h2)-.5)*.4;
- float on=step(.5,h2);if(on<.5)return 0.;
- float mc=mskAt(toUv((id+.5)*cell));if(mc<.05)return 0.;
- float tw=pow(max(0.,sin(uTime*spd+h*6.2831)),9.);
- float core=smoothstep(.24,0.,length(f))+smoothstep(.55,0.,length(f))*.18;
- float cr=smoothstep(.5,0.,abs(f.x))*smoothstep(.085,0.,abs(f.y))+smoothstep(.5,0.,abs(f.y))*smoothstep(.085,0.,abs(f.x));
- return (core*.9+cr*.85)*tw*mc;}
-void main(){
- vec2 px=1./uSz;vec3 c=A(vUv);vec3 o0=c;float grn=smoothstep(.01,.10,o0.g-max(o0.r,o0.b)*.9);float ui=smoothstep(.05,.13,min(o0.r,o0.b)-o0.g);float fx=(1.-grn*.92)*(1.-ui*.92)*(1.-uUI*.92);
- vec3 n=A(vUv+vec2(0.,px.y)),s=A(vUv-vec2(0.,px.y)),e=A(vUv+vec2(px.x,0.)),w=A(vUv-vec2(px.x,0.));
- vec3 lo=min(min(n,s),min(min(e,w),c)),hi=max(max(n,s),max(max(e,w),c));
- c=clamp(c+(c-(n+s+e+w)*.25)*uSharp,lo,hi);
- vec2 d=.75/uLog;
- vec2 g=vec2(lum(A(vUv+vec2(d.x,0.)))-lum(A(vUv-vec2(d.x,0.))),lum(A(vUv+vec2(0.,d.y)))-lum(A(vUv-vec2(0.,d.y))));
- vec3 N=normalize(vec3(-g*uGs,1.));vec3 L=normalize(vec3(-.55,.65,.7));
- c*=1.+clamp(dot(N,L)-L.z,-.45,.45)*uRel*fx;
- vec3 base0=A(vUv);float mk=mskAt(vUv);
- vec3 b1=texture2D(uB1,vUv).rgb,b2=texture2D(uB2,vUv).rgb,b3=texture2D(uB3,vUv).rgb;
- c+=((c-b3)*uClar*.7+(c-b2)*uClar*.3)*(.5+.5*fx);
- vec3 bl=b1*.30+b2*.40+b3*.45;
- float bm=smoothstep(uThr,uThr+.45,lum(bl)*1.35);
- c+=(bl*bm*uBloom+bl*uHaze)*(.35+.65*fx);
- if(uSun>.01){
-  vec2 wp=toWorld(vUv);
-  float big=mk*min(min(mskAt(vUv+vec2(3.,0.)/uLog),mskAt(vUv-vec2(3.,0.)/uLog)),min(mskAt(vUv+vec2(0.,3.)/uLog),mskAt(vUv-vec2(0.,3.)/uLog)));
-  float rip=pow(.5+.5*sin(wp.x*.55+sin(wp.y*.8+uTime*.8)*1.6+uTime*.9+wp.y*.35),22.)*.15+pow(.5+.5*sin(wp.x*.23-wp.y*.41-uTime*.6+sin(wp.x*.2+uTime*.5)*2.),30.)*.12;
-  float ph=fract((wp.x+wp.y*.6)/90.-uTime*.11);float sw=smoothstep(.07,0.,abs(ph-.5))*.55+smoothstep(.02,0.,abs(ph-.60))*.4;
-  float sp=glit(wp,5.,2.3,0.)+glit(wp,8.,1.5,3.)*.9+glit(wp+17.,3.,3.1,7.)*.6;
-  float lowSky=1.;
-  c+=vec3(.78,.93,1.)*rip*big*uSun;
-  c+=vec3(1.,.97,.85)*(sw*mk*(.30+1.0*(1.-big)))*uSun;
-  c+=vec3(1.,.96,.84)*sp*mk*1.35*uSun;
- }
- float l=lum(c);c=mix(vec3(l),c,uSat);
- c=mix(c,c*c*(3.-2.*c),uCon);
- c+=vec3(-.008,.0,.014)*(1.-l)+vec3(.018,.009,-.012)*l*l;
- vec2 vq=(vUv-.5)*vec2(1.,.82);c*=1.-.30*smoothstep(.34,.82,length(vq)*1.35);
- c+=(hs(gl_FragCoord.xy)-.5)/255.;
- gl_FragColor=vec4(clamp(c,0.,1.),1.);}`;
-
-let P={},R={w:0,h:0},texC=null,buf=null;
-function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o}
-function prog(fs){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs));gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(p));p.u={};p.U=n=>n in p.u?p.u[n]:(p.u[n]=gl.getUniformLocation(p,n));return p}
-function tex(w,h,data){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);if(w)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,gl.UNSIGNED_BYTE,null);return t}
-function rt(w,h){const t=tex(w,h),f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);return{t,f,w,h}}
-function init(){
- P={clean:prog(FS_CLEAN),down:prog(FS_DOWN),blur:prog(FS_BLUR),comp:prog(FS_COMP)};
- buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
- gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);
- texC=tex(0,0);R={w:0,h:0};
-}
-function alloc(w,h){
- R.w=w;R.h=h;hd.width=w;hd.height=h;
- R.A=rt(w,h);R.L=[];
- let lw=w,lh=h;for(let i=0;i<3;i++){lw=Math.max(2,lw>>1);lh=Math.max(2,lh>>1);R.L.push({a:rt(lw,lh),b:rt(lw,lh)})}
-}
-function pass(p,T,bind){gl.bindFramebuffer(gl.FRAMEBUFFER,T?T.f:null);gl.viewport(0,0,T?T.w:hd.width,T?T.h:hd.height);gl.useProgram(p);let u=0;bind((name,tx)=>{gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,tx);gl.uniform1i(p.U(name),u);u++});gl.drawArrays(gl.TRIANGLES,0,3)}
-const PRM={sharp:.27,rel:.15,clar:.10,bloom:.28,sat:1.12,con:.17,thr:.72,haze:.06,gs:1.8,glit:1};
-function render(){
- const w=C.width,h=C.height;if(!w||!h)return;
- if(R.w!==w||R.h!==h)alloc(w,h);
- gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texC);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,C);
- const k=w/240;
- pass(P.clean,R.A,b=>{b('uT',texC);gl.uniform2f(P.clean.U('uLog'),240,160);gl.uniform1f(P.clean.U('uK'),k)});
- let src=R.A;
- for(const L of R.L){
-  pass(P.down,L.a,b=>{b('uT',src.t);gl.uniform2f(P.down.U('uPx'),1/src.w,1/src.h)});
-  pass(P.blur,L.b,b=>{b('uT',L.a.t);gl.uniform2f(P.blur.U('uD'),1/L.a.w,0)});
-  pass(P.blur,L.a,b=>{b('uT',L.b.t);gl.uniform2f(P.blur.U('uD'),0,1/L.a.h)});
-  src=L.a;
- }
- pass(P.comp,null,b=>{b('uA',R.A.t);b('uB1',R.L[0].a.t);b('uB2',R.L[1].a.t);b('uB3',R.L[2].a.t);
-  const U=n=>P.comp.U(n);gl.uniform2f(U('uSz'),w,h);gl.uniform2f(U('uLog'),240,160);
-  gl.uniform1f(U('uSharp'),PRM.sharp);gl.uniform1f(U('uRel'),PRM.rel);gl.uniform1f(U('uClar'),PRM.clar);gl.uniform1f(U('uBloom'),PRM.bloom);gl.uniform1f(U('uSat'),PRM.sat);gl.uniform1f(U('uCon'),PRM.con);gl.uniform1f(U('uThr'),PRM.thr);gl.uniform1f(U('uHaze'),PRM.haze);gl.uniform1f(U('uGs'),PRM.gs);
-  let sun=0,cx=0,cy=0;try{sun=Math.max(0,Math.min(1,1-lt))*(wx==0?1:wx==2?.3:.15)*PRM.glit;if(!inH){cx=camX||0;cy=camY||0}}catch(e){}
-  let uiF=0;try{uiF=(mode!=='p')?1:0}catch(e){}
-  gl.uniform1f(U('uUI'),uiF);sun*=(1-uiF);
-  gl.uniform1f(U('uTime'),performance.now()/1000%3600);gl.uniform1f(U('uSun'),sun);gl.uniform2f(U('uCam'),cx,cy)});
-}
-try{init()}catch(e){console.error('HD init gagal',e);gl=null;apply();return}
-apply();
-const _draw=draw;
-draw=function(){try{_draw()}finally{if(want&&gl&&!lost){try{render()}catch(e){console.error('HD render',e);lost=true;apply()}}}};
-window.__HD={PRM,render};
-})();
-</script>
-<script>
-/* ===== v125 — MUSIK PER ZONA (chill & santai, nuansa Animal Crossing: New Horizons) =====
-   Seluruhnya disintesis lewat Web Audio (offline, tanpa file audio): marimba, gitar akustik & harpa (Karplus-Strong), piano, piano elektrik,
-   seruling, kotak musik, pad, selo, bass lembut & perkusi sapu halus. Tiap zona punya LAGU sendiri (16 birama, disusun deterministik dari
-   motif + progresi akor jazzy maj7/m7/9) dengan tempo, kunci & instrumen khas. Varian otomatis: SIANG (penuh), MALAM (kotak musik + pad, lebih pelan,
-   ala lullaby), HUJAN (piano elektrik mellow), DALAM RUMAH (piano + gitar lembut). Pindah zona = crossfade halus. Tombol "Musik" di bar bawah. */
-(function(){
-'use strict';
-const BTN=document.getElementById('musbtn');
-let want=true;try{if(localStorage.getItem('rr_mus')==='0')want=false}catch(e){}
-const mtof=m=>440*Math.pow(2,(m-69)/12);
-const rng=s=>{s>>>=0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}};
-const SC={maj:[0,2,4,5,7,9,11],pent:[0,2,4,7,9],minP:[0,3,5,7,10],dor:[0,2,3,5,7,9,10],lyd:[0,2,4,6,7,9,11]};
-const CH={maj7:[0,4,7,11],m7:[0,3,7,10],dom7:[0,4,7,10],m9:[0,3,7,10,14],maj9:[0,4,7,11,14],six:[0,4,7,9],sus:[0,5,7,10]};
-/* ---- daftar lagu per zona ---- */
-const Z={
- 0:{root:60,sc:'maj',tempo:76,mel:'marimba',cmp:'arp',cin:'guitar',bass:1,perc:0,swing:.10,seed:11,
-    prog:[[0,'maj7'],[9,'m7'],[2,'m7'],[7,'dom7'],[5,'maj7'],[4,'m7'],[2,'m7'],[7,'sus']]},          /* Hutan Rimbun: marimba + gitar, hangat */
- 1:{root:62,sc:'pent',tempo:68,mel:'flute',cmp:'harp',cin:'harp',bass:1,perc:0,swing:.0,seed:23,
-    prog:[[0,'maj7'],[9,'m7'],[5,'maj7'],[7,'six'],[0,'maj7'],[4,'m7'],[5,'maj7'],[7,'dom7']]},        /* Hutan Bambu: seruling + harpa */
- 2:{root:55,sc:'maj',tempo:72,mel:'flute',cmp:'ballad',cin:'piano',bass:1,perc:0,swing:.05,seed:37,
-    prog:[[0,'maj7'],[9,'m7'],[5,'maj7'],[7,'dom7'],[0,'maj7'],[4,'m7'],[2,'m7'],[7,'sus']]},          /* Hutan Pinus: seruling + piano sejuk */
- 3:{root:57,sc:'dor',tempo:62,mel:'musicbox',cmp:'pad',cin:'pad',bass:'cello',perc:0,swing:0,seed:41,
-    prog:[[0,'m9'],[5,'dom7'],[10,'maj7'],[0,'m7'],[3,'maj7'],[5,'dom7'],[10,'maj7'],[7,'sus']]},      /* Hutan Kuno: kotak musik + pad misterius */
- 4:{root:53,sc:'maj',tempo:94,mel:'marimba',cmp:'bossa',cin:'guitar',bass:'pizz',perc:'shaker',swing:.22,seed:53,
-    prog:[[0,'maj7'],[9,'m7'],[2,'m7'],[7,'dom7'],[0,'maj7'],[5,'maj7'],[2,'m7'],[7,'dom7']]},         /* Hutan Jamur: marimba lincah, goyang */
- 5:{root:51,sc:'maj',tempo:66,mel:'piano',cmp:'ballad',cin:'piano',bass:1,perc:0,swing:.04,seed:67,
-    prog:[[0,'maj7'],[9,'m7'],[5,'maj7'],[7,'dom7'],[0,'maj7'],[4,'m7'],[5,'maj7'],[7,'sus']]},         /* Hutan Lumut: piano tenang */
- 6:{root:57,sc:'maj',tempo:84,mel:'musicbox',cmp:'bossa',cin:'guitar',bass:'pizz',perc:'shaker',swing:.18,seed:71,
-    prog:[[0,'maj7'],[9,'m7'],[2,'m7'],[7,'dom7'],[0,'maj7'],[4,'m7'],[5,'maj7'],[7,'dom7']]},         /* Hutan Bunga: kotak musik + bossa */
- 7:{root:58,sc:'lyd',tempo:56,mel:'musicbox',cmp:'pad',cin:'pad',bass:'cello',perc:0,swing:0,seed:83,
-    prog:[[0,'maj7'],[9,'m7'],[5,'maj7'],[7,'six'],[0,'maj9'],[4,'m7'],[5,'maj7'],[7,'sus']]},         /* Hutan Kabut: pad berkabut */
- 8:{root:52,sc:'pent',tempo:66,mel:'ep',cmp:'harp',cin:'harp',bass:1,perc:0,swing:.0,seed:97,
-    prog:[[0,'maj7'],[9,'m7'],[5,'maj7'],[7,'dom7'],[0,'maj9'],[4,'m7'],[5,'maj7'],[7,'sus']]},         /* Hutan Mata Air: harpa mengalir + piano elektrik */
- 9:{root:50,sc:'minP',tempo:58,mel:'cello',cmp:'pad',cin:'pad',bass:1,perc:0,swing:0,seed:101,
-    prog:[[0,'m9'],[8,'maj7'],[5,'m7'],[7,'dom7'],[0,'m7'],[10,'maj7'],[8,'maj7'],[7,'sus']]},         /* Hutan Akar Tua: selo dalam */
- 10:{root:60,sc:'maj',tempo:90,mel:'ep',cmp:'bossa',cin:'guitar',bass:'bossa',perc:'shaker',swing:.15,seed:113,
-    prog:[[0,'maj7'],[9,'dom7'],[2,'m7'],[7,'dom7'],[4,'m7'],[9,'dom7'],[2,'m7'],[7,'dom7']]},         /* Kota Desa: bossa nova hangat */
- 11:{root:55,sc:'maj',tempo:80,mel:'flute',cmp:'arp',cin:'guitar',bass:1,perc:'shaker2',swing:.08,seed:127,
-    prog:[[0,'maj7'],[9,'m7'],[5,'maj7'],[7,'dom7'],[0,'maj7'],[4,'m7'],[5,'maj7'],[7,'dom7']]},        /* Desa Rimba: gitar folk + seruling */
- 12:{root:53,sc:'maj',tempo:82,mel:'ep',cmp:'stab',cin:'ep',bass:1,perc:'lofi',swing:.20,seed:131,
-    prog:[[0,'maj9'],[9,'m9'],[2,'m9'],[7,'dom7'],[0,'maj9'],[5,'maj7'],[2,'m9'],[7,'dom7']]},          /* Distrik 1: lo-fi jazzy */
- 13:{root:62,sc:'minP',tempo:76,mel:'marimba',cmp:'harp',cin:'harp',bass:'pizz',perc:0,swing:.06,seed:139,
-    prog:[[0,'m7'],[5,'m7'],[8,'maj7'],[7,'dom7'],[0,'m7'],[10,'maj7'],[8,'maj7'],[7,'dom7']]},         /* Morasin: marimba + harpa, sedikit eksotis */
- H:{root:53,sc:'maj',tempo:66,mel:'piano',cmp:'arp',cin:'guitar',bass:0,perc:0,swing:.04,seed:151,gain:.8,
-    prog:[[0,'maj7'],[9,'m7'],[2,'m7'],[7,'dom7'],[0,'maj7'],[5,'maj7'],[2,'m7'],[7,'sus']]}           /* Dalam rumah: piano & gitar lembut */
-};
-function variant(z,kind){
- if(kind==='n')return Object.assign({},z,{tempo:Math.round(z.tempo*.8),mel:'musicbox',cmp:'pad',cin:'pad',bass:0,perc:0,sparse:1,gain:(z.gain||1)*.85});
- if(kind==='r')return Object.assign({},z,{tempo:Math.round(z.tempo*.88),mel:'ep',cmp:'ballad',cin:'ep',perc:0,sparse:0,gain:(z.gain||1)*.9});
- return z}
-/* ---- komposisi ---- */
-const RH=[[0,3,4,6],[0,2,4,5,6],[0,4,6],[0,3,6],[0,2,3,4,6,7],[0,1,2,4,6],[0,4],[0,3,4]];
-function compose(z){
- const R=rng(z.seed),pcs=SC[z.sc],pool=[];
- for(let m=64;m<=86;m++)if(pcs.includes(((m-z.root)%12+12)%12))pool.push(m);
- const chords=z.prog.map(([o,q])=>{const rp=(((z.root+o)%12)+12)%12,base=52+((rp-52)%12+12)%12;return{rp,q,pcs:CH[q].map(i=>(rp+i)%12),vo:CH[q].map(i=>base+i),bass:36+((rp-36)%12+12)%12}});
- const mid=(pool.length*.45)|0,snap=(idx,c)=>{let b=idx,bd=99;for(let j=0;j<pool.length;j++)if(c.pcs.includes(pool[j]%12)&&Math.abs(j-idx)<bd){bd=Math.abs(j-idx);b=j}return b};
- const motif=(st,c)=>{const rh=RH[(R()*RH.length)|0];let i=st;const out=[];rh.forEach((s,k)=>{const len=(rh[k+1]===undefined?8:rh[k+1])-s,strong=s===0||s===4;
-   if(strong)i=snap(i+[-2,-1,0,1,2][(R()*5)|0],c);else i+=[-2,-1,-1,1,1,2][(R()*6)|0];i=Math.max(0,Math.min(pool.length-1,i));out.push({s,i,len,strong})});return out};
- const real=(mo,c,sh)=>mo.map(n=>{let i=Math.max(0,Math.min(pool.length-1,n.i+sh));if(n.strong)i=snap(i,c);return{s:n.s,m:pool[i],len:n.len,strong:n.strong}});
- const cad=c=>{const i=snap(mid,c);return[{s:0,m:pool[i],len:8,strong:true}]};
- const bars=[];let M0=null;
- for(let rep=0;rep<2;rep++){
-  const M=[motif(mid+rep,chords[0]),motif(mid+2,chords[2]),motif(mid-1,chords[4]),motif(mid+1,chords[6])];
-  if(rep===0)M0=M[0];
-  for(let b=0;b<8;b++){const c=chords[b],mo=M[b>>1];
-   if(b===7)bars.push(cad(c));
-   else if(rep===1&&b===0)bars.push(real(M0,c,0));
-   else bars.push(real(mo,c,(b&1)?(rep?-1:1):0))}}
- return{z,chords,mel:bars}}
-/* ---- mesin audio ---- */
-function mkEngine(ctx,dest){
- const master=ctx.createGain();master.gain.value=.75;
- const comp=ctx.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=18;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.3;
- const lp=ctx.createBiquadFilter();lp.type='lowpass';lp.frequency.value=9500;lp.Q.value=.4;
- const bus=ctx.createGain();bus.connect(lp);lp.connect(comp);comp.connect(master);master.connect(dest);
- const rv=ctx.createConvolver(),n=ctx.sampleRate*2.4|0,ir=ctx.createBuffer(2,n,ctx.sampleRate);
- for(let c=0;c<2;c++){const d=ir.getChannelData(c);let l=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;l+=(w-l)*.35;d[i]=l*Math.pow(1-i/n,2.6)}}
- rv.buffer=ir;const rvg=ctx.createGain();rvg.gain.value=.30;rv.connect(rvg);rvg.connect(comp);
- const nb=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
- const KS={};
- function ks(m,harp){const key=m+(harp?'h':'g'),c=KS[key];if(c)return c;const sr=ctx.sampleRate,f=mtof(m),N=Math.max(2,Math.round(sr/f)),len=(sr*(harp?2.4:1.7))|0,b=ctx.createBuffer(1,len,sr),y=b.getChannelData(0);
-  let l=0;for(let i=0;i<N;i++){const w=Math.random()*2-1;l+=(w-l)*(harp?.6:.38);y[i]=l*1.8}
-  const dm=harp?.9985:.9965;for(let i=N;i<len;i++)y[i]=dm*.5*(y[i-N]+(y[i-N-1]||0));return KS[key]=b}
- const G=(o,v,t)=>{const g=ctx.createGain();g.gain.setValueAtTime(v,t);g.connect(o);return g};
- const OS=(ty,f,t,t1,o)=>{const s=ctx.createOscillator();s.type=ty;s.frequency.setValueAtTime(f,t);s.connect(o);s.start(t);s.stop(t1);return s};
- const dec=(g,t,pk,a,end)=>{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(pk,t+a);g.gain.exponentialRampToValueAtTime(.0001,end)};
- const sus=(g,t,pk,a,d,r)=>{g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(pk,t+a);g.gain.setValueAtTime(pk,t+Math.max(a,d));g.gain.exponentialRampToValueAtTime(.0001,t+d+r)};
- const I={
-  ep(o,t,f,d,v){const e=t+d+.9,g=G(o,.0001,t);dec(g,t,.20*v,.004,e);const c=OS('sine',f,t,e,g),m=ctx.createGain();m.gain.setValueAtTime(f*1.4,t);m.gain.exponentialRampToValueAtTime(f*.12,t+.6);const mo=OS('sine',f,t,e,m);m.connect(c.frequency);
-    const b=ctx.createGain();b.gain.setValueAtTime(f*.7,t);b.gain.exponentialRampToValueAtTime(1,t+.05);OS('sine',f*14,t,t+.08,b);b.connect(c.frequency)},
-  marimba(o,t,f,d,v){const e=t+.9,lpf=ctx.createBiquadFilter();lpf.type='lowpass';lpf.frequency.value=4200;lpf.connect(o);const g=G(lpf,.0001,t);dec(g,t,.30*v,.003,e);OS('sine',f,t,e,g);
-    const g2=G(lpf,.0001,t);dec(g2,t,.09*v,.002,t+.12);OS('sine',f*3.93,t,t+.14,g2)},
-  musicbox(o,t,f,d,v){[[1,1,1.8],[3.0,.28,.8],[5.97,.09,.35]].forEach(([r,w,dd])=>{if(f*r>9000)return;const g=G(o,.0001,t);dec(g,t,.17*v*w,.002,t+dd);OS('sine',f*r,t,t+dd+.05,g)})},
-  flute(o,t,f,d,v){const e=t+d,g=G(o,.0001,t);sus(g,t,.17*v,.09,d,.18);const s=[ctx.createOscillator(),ctx.createOscillator()];
-    [[1,1],[2,.10]].forEach(([r,w],i)=>{const gg=G(g,w,t);const s1=OS('sine',f*r,t,e+.3,gg);const l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=5.1;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(7,t+.3);l.connect(lg);lg.connect(s1.detune);l.start(t);l.stop(e+.3)});
-    const ns=ctx.createBufferSource();ns.buffer=nb;const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=Math.min(f*2.5,7000);bp.Q.value=2;const ng=G(g,.07,t);ns.connect(bp);bp.connect(ng);ns.start(t,Math.random());ns.stop(e+.2)},
-  piano(o,t,f,d,v){const e=t+d+1.1,lpf=ctx.createBiquadFilter();lpf.type='lowpass';lpf.frequency.value=Math.min(2200+f*3,6000);lpf.connect(o);const g=G(lpf,.0001,t);dec(g,t,.24*v,.003,e);
-    [[1,1],[2,.42],[3,.16],[4,.07]].forEach(([r,w])=>{const gg=G(g,w,t);OS('sine',f*r*(1+r*.0003),t,e,gg)})},
-  guitar(o,t,f,d,v,m){const s=ctx.createBufferSource();s.buffer=ks(m,0);const lpf=ctx.createBiquadFilter();lpf.type='lowpass';lpf.frequency.value=3000;const g=G(o,.0001,t);dec(g,t,.40*v,.002,t+Math.max(d,1.0)+.3);s.connect(lpf);lpf.connect(g);s.start(t);s.stop(t+1.7)},
-  harp(o,t,f,d,v,m){const s=ctx.createBufferSource();s.buffer=ks(m,1);const lpf=ctx.createBiquadFilter();lpf.type='lowpass';lpf.frequency.value=5200;const g=G(o,.0001,t);dec(g,t,.38*v,.002,t+Math.max(d,1.4)+.6);s.connect(lpf);lpf.connect(g);s.start(t);s.stop(t+2.4)},
-  pad(o,t,f,d,v){const lpf=ctx.createBiquadFilter();lpf.type='lowpass';lpf.frequency.value=1100;lpf.connect(o);const g=G(lpf,.0001,t);sus(g,t,.055*v,.7,d,1.1);OS('triangle',f,t,t+d+1.3,g).detune.value=-7;OS('sine',f,t,t+d+1.3,g).detune.value=6},
-  cello(o,t,f,d,v){const lpf=ctx.createBiquadFilter();lpf.type='lowpass';lpf.frequency.value=Math.min(f*4,1400);lpf.Q.value=.6;lpf.connect(o);const g=G(lpf,.0001,t);sus(g,t,.13*v,.14,d,.25);
-    const s=OS('sawtooth',f,t,t+d+.3,g),l=ctx.createOscillator(),lg=ctx.createGain();l.frequency.value=4.8;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(9,t+.5);l.connect(lg);lg.connect(s.detune);l.start(t);l.stop(t+d+.3)},
-  bass(o,t,f,d,v){const lpf=ctx.createBiquadFilter();lpf.type='lowpass';lpf.frequency.value=520;lpf.connect(o);const g=G(lpf,.0001,t);dec(g,t,.34*v,.012,t+Math.max(d,.5));OS('sine',f,t,t+d+.6,g);const g2=G(g,.28,t);OS('triangle',f*2,t,t+d+.6,g2)},
-  pizz(o,t,f,d,v){const lpf=ctx.createBiquadFilter();lpf.type='lowpass';lpf.frequency.value=700;lpf.connect(o);const g=G(lpf,.0001,t);dec(g,t,.34*v,.004,t+.45);OS('sine',f,t,t+.5,g);const g2=G(g,.3,t);OS('triangle',f*2,t,t+.3,g2)}
- };
- const P={
-  shaker(o,t,v){const s=ctx.createBufferSource();s.buffer=nb;const hp=ctx.createBiquadFilter();hp.type='highpass';hp.frequency.value=6200;const g=G(o,.0001,t);dec(g,t,.075*v,.006,t+.06);s.connect(hp);hp.connect(g);s.start(t,Math.random()*1.5);s.stop(t+.08)},
-  kick(o,t,v){const g=G(o,.0001,t);dec(g,t,.42*v,.002,t+.22);const s=OS('sine',120,t,t+.25,g);s.frequency.exponentialRampToValueAtTime(46,t+.12)},
-  brush(o,t,v){const s=ctx.createBufferSource();s.buffer=nb;const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=3200;bp.Q.value=.5;const g=G(o,.0001,t);dec(g,t,.10*v,.01,t+.16);s.connect(bp);bp.connect(g);s.start(t,Math.random()*1.5);s.stop(t+.18)}
- };
- function note(name,o,t,m,d,v){I[name](o,t,mtof(m),d,v,m)}
- function scheduleBar(S,gain,t0,bi){
-  const z=S.z,e=60/z.tempo/2,tm=s=>t0+s*e+((s&1)?z.swing*e:0),b=bi%16,c=S.chords[b%8],mel=S.mel[b],sp=z.sparse;
-  mel.forEach(n=>{if(sp&&!n.strong&&((n.s+b)&1))return;note(z.mel,gain,tm(n.s),n.m,Math.max(.25,n.len*e*.92),1)});
-  const cv=.62,vo=c.vo,cn=z.cin,cs=z.cmp;
-  if(cs==='arp'){const pat=[0,2,1,3,2,3,1,2];for(let s=0;s<8;s++){if(sp&&s&1)continue;note(cn,gain,tm(s),vo[pat[s]%vo.length]+12*(s>5?0:0),e*3,cv*.8)}}
-  else if(cs==='ballad'){const pat=[0,2,3,2];for(let k=0;k<4;k++)note(cn,gain,tm(k*2),vo[pat[k]%vo.length],e*3.5,cv*.85)}
-  else if(cs==='pad'){vo.forEach((m,i)=>I.pad(gain,t0+i*.03,mtof(m-(i>2?12:0)),e*8,cv*.9))}
-  else if(cs==='harp'){const r=[0,1,2,3];r.forEach((i,k)=>note(cn,gain,tm(0)+k*.07,vo[i%vo.length],e*5,cv*.75));[4,5,6].forEach((s,k)=>note(cn,gain,tm(s),vo[(k+1)%vo.length]+12,e*3,cv*.6))}
-  else if(cs==='bossa'){[0,3,6].forEach((s,k)=>{(k===1?vo.slice(1):vo).forEach((m,i)=>note(cn,gain,tm(s)+i*.012,m,e*1.6,cv*(k?.55:.7)))})}
-  else if(cs==='stab'){[[0,5],[3,2],[6,2]].forEach(([s,d],k)=>vo.forEach((m,i)=>note(cn,gain,tm(s)+i*.01,m,e*d,cv*(k?.5:.65))))}
-  const bs=z.bass;
-  if(bs){const nm=bs==='cello'?'cello':bs==='pizz'?'pizz':'bass',B=c.bass+(nm==='cello'?12:0);
-   const steps=bs==='bossa'?[[0,B,3],[3,B+7,2],[4,B,3]]:[[0,B,3],[4,B+(c.q==='sus'?0:7),3]];
-   steps.forEach(([s,m,d])=>{if(sp&&s)return;note(nm,gain,tm(s),m,e*d,.8)})}
-  const pc=z.perc;
-  if(pc==='shaker'||pc==='shaker2'){for(let s=0;s<8;s++){if(pc==='shaker2'&&s%2===0&&s)continue;P.shaker(gain,tm(s),s&1?1:.55)}}
-  else if(pc==='lofi'){P.kick(gain,tm(0),1);P.kick(gain,tm(3),.6);P.brush(gain,tm(4),1);for(let s=1;s<8;s+=2)P.shaker(gain,tm(s),.6)}
- }
- return{ctx,bus,master,rv,scheduleBar,newSong(){const g=ctx.createGain();g.gain.value=1;g.connect(bus);const r=ctx.createGain();r.gain.value=.5;g.connect(r);r.connect(rv);return g}}
-}
-window.__MUS={mkEngine,compose,variant,Z};
-/* ---- integrasi dengan game ---- */
-let E=null,cur=null,lastErr=0;
-function label(){if(BTN){BTN.textContent='Musik: '+(want?'Nyala':'Mati');BTN.setAttribute('aria-pressed',String(want))}}
-if(BTN)BTN.addEventListener('click',()=>{want=!want;try{localStorage.setItem('rr_mus',want?'1':'0')}catch(e){}label()});label();
-function keyNow(){let z=typeof a==='number'?a:0;const home=typeof inH!=='undefined'&&inH;const k=home?'H':(Z[z]?z:0);const night=typeof ni!=='undefined'&&ni;const rain=typeof wx!=='undefined'&&wx==1;return{k,v:home?'d':night?'n':rain?'r':'d'}}
-function switchTo(K){
- const now=AU.currentTime;
- if(cur){cur.g.gain.cancelScheduledValues(now);cur.g.gain.setTargetAtTime(0,now,.55);const o=cur;setTimeout(()=>{try{o.g.disconnect()}catch(e){}},4500)}
- const base=Z[K.k],z=variant(base,K.v);if(K.k==='H'&&K.v!=='d')K.v='d';
- const S=compose(z);S.z=z;
- const g=E.newSong();g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(z.gain||1,now+2.2);
- cur={key:K.k+K.v,S,g,next:now+.35,bar:0};
-}
-function tick(){
- try{
-  if(typeof AU==='undefined'||!AU)return;
-  if(AU.state!=='running')return;
-  if(!E){E=mkEngine(AU,AU.destination);window.__MUSE=E}
-  const now=AU.currentTime;
-  /* mute/unmute */
-  E.master.gain.setTargetAtTime(want?.75:0,now,.4);
-  if(!want){if(cur){cur.g.gain.setTargetAtTime(0,now,.3)}return}
-  const K=keyNow(),key=K.k+(K.k==='H'?'d':K.v);
-  if(!cur||cur.key!==key||cur.dead){switchTo(K)}
-  /* redam musik saat dekat NPC piano (Kota Desa) */
-  let duck=1;try{if(a===10&&!inH){const d=Math.hypot(px-30,py-270);duck=Math.max(.12,Math.min(1,(d-28)/55))}}catch(e){}
-  E.bus.gain.setTargetAtTime(duck,now,.4);
-  const bd=60/cur.S.z.tempo*4;
-  let guard=0;while(cur.next<now+.7&&guard++<4){E.scheduleBar(cur.S,cur.g,cur.next,cur.bar);cur.next+=bd;cur.bar=(cur.bar+1)%16}
- }catch(err){if(Date.now()-lastErr>5000){lastErr=Date.now();console.error('Musik',err)}}
-}
-setInterval(tick,140);
-})();
 </script>
 </body>
 </html>
